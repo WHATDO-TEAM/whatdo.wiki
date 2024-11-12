@@ -35,22 +35,21 @@ sudo apt update
 ```
 
 ### Step 2. MariaDB 설치
+- MariaDB 10.11.10 서버 설치
 ```bash
-# 패키지 목록 업데이트
-sudo apt update
-
-# MariaDB 10.11.10 서버 설치
 sudo apt install mariadb-server -y
 ```
 
 ### Step 3. MariaDB 서비스 시작 및 부팅 시 자동 시작 설정
 MariaDB 설치가 완료되면 MariaDB 서비스를 시작하고, 시스템 부팅 시 자동으로 시작되도록 설정합니다.
-
+- MariaDB 서비스 시작
 ```bash
-# MariaDB 서비스 시작
 sudo systemctl start mariadb
+```
 
-# MariaDB 부팅 시 자동 시작 설정
+- MariaDB 부팅 시 자동 시작 설정
+
+```
 sudo systemctl enable mariadb
 ```
 
@@ -59,9 +58,8 @@ sudo systemctl enable mariadb
 ## 4. MariaDB 초기 설정 (보안 설정)
 
 MariaDB 설치 후 기본 보안 설정을 통해 불필요한 기능을 비활성화하고 root 비밀번호를 설정합니다.
-
+- 보안 설정 스크립트 실행
 ```bash
-# 보안 설정 스크립트 실행
 sudo mysql_secure_installation
 ```
 
@@ -77,11 +75,10 @@ sudo mysql_secure_installation
 ## 5. MariaDB 접속 및 테스트
 
 보안 설정이 완료되면 MariaDB에 접속하여 설치가 제대로 되었는지 확인합니다.
-
+- MariaDB 접속
+- 비밀번호를 입력하여 접속
 ```bash
-# MariaDB 접속
 sudo mysql -u root -p
-# 비밀번호를 입력하여 접속
 ```
 
 접속 후 다음 SQL 명령어로 MariaDB가 정상 작동하는지 테스트합니다.
