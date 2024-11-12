@@ -8,11 +8,7 @@ mkdir actions-runner && cd actions-runner
 ```
 
 ```
-curl -o actions-runner-linux-x64-2.283.3.tar.gz -L 
-```
-
-```
-https://github.com/actions/runner/releases/download/v2.283.3/actions-runner-linux-x64-2.283.3.tar.gz
+curl -o actions-runner-linux-x64-2.283.3.tar.gz -L https://github.com/actions/runner/releases/download/v2.283.3/actions-runner-linux-x64-2.283.3.tar.gz
 ```
 
 ```
