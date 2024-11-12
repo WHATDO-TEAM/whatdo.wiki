@@ -33,7 +33,7 @@ sudo apt-get update
 ## Install the Docker packages (Latest Version)
 
 ```shell
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
 
