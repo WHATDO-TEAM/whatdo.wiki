@@ -116,6 +116,7 @@ SELECT VERSION();
 -- 데이터베이스 목록 확인
 SHOW DATABASES;
 ```
+![image](https://github.com/user-attachments/assets/7450d71d-7b90-45e3-abdb-66ba4c05afb7)
 
 ---
 
