@@ -55,7 +55,7 @@ sudo systemctl enable mariadb
 
 ---
 
-## 4. MariaDB 초기 설정 (보안 설정)
+## MariaDB 초기 설정 (보안 설정)
 
 MariaDB 설치 후 기본 보안 설정을 통해 불필요한 기능을 비활성화하고 root 비밀번호를 설정합니다.
 - 보안 설정 스크립트 실행
@@ -72,7 +72,7 @@ sudo mysql_secure_installation
 
 ---
 
-## 5. MariaDB 접속 및 테스트
+## MariaDB 접속 및 테스트
 
 보안 설정이 완료되면 MariaDB에 접속하여 설치가 제대로 되었는지 확인합니다.
 - MariaDB 접속
