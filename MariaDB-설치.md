@@ -2,6 +2,7 @@
 # Ubuntu 22.04에서 MariaDB 10.11.10 설치 및 기본 설정
 
 MariaDB 10.11.10 버전을 Ubuntu 22.04에서 설치하는 방법을 안내해 드리겠습니다. 이 설치 방법은 MariaDB 공식 저장소를 추가하고, 최신 LTS 버전 바로 이전 LTS(Long term support)버전을 설치하는 방식입니다.
+- 공식 한국미러 사이트가 없어 일본 미러 사이트로 설정하였습니다. 
 
 ---
 
@@ -10,13 +11,27 @@ MariaDB 10.11.10 버전을 Ubuntu 22.04에서 설치하는 방법을 안내해 �
 ### Step 1. MariaDB 저장소 추가
 MariaDB 10.11.10 버전은 Ubuntu 22.04의 기본 저장소에는 포함되지 않으므로 MariaDB 공식 저장소를 추가해야 합니다.
 
-```bash
-# MariaDB 저장소 키 추가
-sudo apt-get install -y software-properties-common gnupg
-sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
 
-# MariaDB 10.11 저장소 추가
-sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.yongbok.net/mariadb/repo/10.11/ubuntu jammy main'
+### MariaDB 저장소 키 추가
+
+#### 1. MariaDB GPG 키를 새로운 디렉터리에 다운로드 및 저장
+- MariaDB GPG 키를 /usr/share/keyrings 디렉터리에 저장합니다.
+
+```bash
+curl -fsSL https://mariadb.org/mariadb_release_signing_key.asc | sudo gpg --dearmor -o /usr/share/keyrings/mariadb-keyring.gpg
+```
+
+#### 2. MariaDB 저장소 추가 (GPG 키 경로 포함)
+- /usr/share/keyrings/mariadb-keyring.gpg 파일을 참조하는 방식으로 저장소를 추가합니다.
+- GPG 키 파일 경로를 포함하여 MariaDB 저장소 추가
+```
+echo 'deb [arch=amd64,arm64,ppc64el signed-by=/usr/share/keyrings/mariadb-keyring.gpg] https://ftp.yz.yamagata-u.ac.jp/pub/dbms/mariadb/repo/10.11/ubuntu jammy main' | sudo tee /etc/apt/sources.list.d/mariadb.list
+```
+
+#### 3. 패키지 목록 업데이트
+- 새로운 저장소 설정에 따라 패키지 목록을 업데이트합니다.
+```
+sudo apt update
 ```
 
 ### Step 2. MariaDB 설치
