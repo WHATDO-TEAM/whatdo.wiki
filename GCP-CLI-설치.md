@@ -4,7 +4,7 @@ gcloud CLI를 설치하기 전 운영체제가 다음 요구사항을 충족하�
 - [지원 종료](https://wiki.ubuntu.com/Releases)에 도달하지 않은 Ubuntu 출시 버전 또는 [지원 종료](https://wiki.debian.org/DebianReleases)에 도달하지 않은 Debian 안정적인 출시 버전
 
 - 패키지가 최근에 업데이트되었습니다.
-
+- [apt-transport-https](https://packages.debian.org/bullseye/apt-transport-https), curl 설치
 ```
 sudo apt-get update
 sudo apt-get install -y apt-transport-https ca-certificates gnupg curl
